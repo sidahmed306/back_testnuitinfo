@@ -10,11 +10,11 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOriginPatterns(
+                .allowedOrigins(
                         "http://localhost:5173",
-                        "https://*.pages.dev",
-                        "https://*.workers.dev"
+                        "https://front-nuitinfo.sidahmedmed87.workers.dev"
                 )
-                .allowedMethods("GET", "POST", "PUT", "DELETE");
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*");
     }
 }
